@@ -171,7 +171,7 @@ export default function CertificateAccessPage() {
 
         {/* Verification Guarantee */}
         <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] text-slate-500 leading-relaxed">
-          <strong>Note:</strong> Public verification architecture remains fully operational. Any official certificate issued through the Varsaka registry can be validated at <code>/verify/[token]</code>.
+          <strong>Note:</strong> Public verification architecture remains fully operational. Any official certificate issued through the Varsaka registry can be validated at <code>/verify</code> using its Verification ID or QR code.
         </div>
 
       </div>

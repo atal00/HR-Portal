@@ -192,3 +192,18 @@ export function maskPanNumber(pan?: string): string {
   return trimmed;
 }
 
+/**
+ * Returns the clean public verification portal URL (without any document ID or token in the path/query)
+ * for printing in document text footers.
+ */
+export function getDisplayVerificationUrl(verificationUrl?: string): string {
+  if (!verificationUrl) return '/verify';
+  try {
+    const parsed = new URL(verificationUrl);
+    return `${parsed.origin}/verify`;
+  } catch {
+    return '/verify';
+  }
+}
+
+

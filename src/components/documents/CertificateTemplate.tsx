@@ -1,6 +1,6 @@
 import React from 'react';
 import { CertificateData } from '@/types/document';
-import { formatDate } from '@/lib/utils';
+import { formatDate, getDisplayVerificationUrl } from '@/lib/utils';
 import { QRCodeSVG } from 'qrcode.react';
 
 interface Props {
@@ -161,7 +161,7 @@ export const CertificateTemplate: React.FC<Props> = ({
 
           {/* Bottom Micro Footer */}
           <div className="text-center text-[7.5pt] text-slate-400 mt-2 border-t border-slate-100 pt-1">
-            Varsaka Labs • APHB Colony, JV Colony, Indira Nagar, Gachibowli, Hyderabad, Telangana 500032 • {verificationUrl}
+            Varsaka Labs • APHB Colony, JV Colony, Indira Nagar, Gachibowli, Hyderabad, Telangana 500032 • {getDisplayVerificationUrl(verificationUrl)}
           </div>
 
         </div>

@@ -686,7 +686,7 @@ export default function DocumentsPage() {
                           Inspect
                         </Link>
                         <Link
-                          href={`/verify/${doc.verification_id}`}
+                          href={doc.qr_token ? `/api/verify/scan?t=${encodeURIComponent(doc.qr_token)}` : '/verify'}
                           target="_blank"
                           className="p-1 text-blue-600 hover:text-blue-800 cursor-pointer"
                           title="Public verification preview"

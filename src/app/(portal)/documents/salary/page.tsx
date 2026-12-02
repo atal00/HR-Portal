@@ -480,7 +480,7 @@ export default function GenerateSalarySlipPage() {
                 data={formValues}
                 documentNumber="VAR-SAL-PREVIEW"
                 verificationId="VVR-SAL-PREVIEW"
-                verificationUrl="http://localhost:3000/verify/VVR-SAL-PREVIEW"
+                verificationUrl="/verify"
               />
             </div>
           </div>

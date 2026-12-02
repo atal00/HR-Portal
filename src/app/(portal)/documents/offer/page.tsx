@@ -1262,7 +1262,7 @@ export default function GenerateOfferLetterPage() {
                 data={formValues}
                 documentNumber="VAR-OFF-PREVIEW"
                 verificationId="VVR-OFF-PREVIEW"
-                verificationUrl={`${verificationBase}/verify/VVR-OFF-PREVIEW`}
+                verificationUrl={`${verificationBase.replace(/\/+$/, '')}/verify`}
               />
             </div>
           </div>

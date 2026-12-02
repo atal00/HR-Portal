@@ -446,7 +446,7 @@ export default function GenerateRelievingLetterPage() {
                 data={formValues}
                 documentNumber="VAR-REL-PREVIEW"
                 verificationId="VVR-REL-PREVIEW"
-                verificationUrl={`${verificationBase}/verify/VVR-REL-PREVIEW`}
+                verificationUrl={`${verificationBase.replace(/\/+$/, '')}/verify`}
               />
             </div>
           </div>

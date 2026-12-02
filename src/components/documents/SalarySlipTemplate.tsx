@@ -14,7 +14,7 @@ export const SalarySlipTemplate: React.FC<Props> = ({
   data,
   documentNumber = 'VAR-SAL-DRAFT',
   verificationId = 'VVR-SAL-PREVIEW',
-  verificationUrl = '',
+  verificationUrl = '/verify',
 }) => {
   return (
     <div className="a4-single-page text-slate-900 font-sans text-[9.5pt] leading-normal">

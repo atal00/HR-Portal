@@ -343,7 +343,7 @@ const INITIAL_STATE: DatabaseState = {
         issueDate: '06 Sep, 2026',
         authorizedSignatory: 'Authorized Signatory, HR Department',
         companyName: 'Varsaka Labs',
-        verificationUrl: 'http://localhost:3000/verify/VVR-CERT-7B9A2F',
+        verificationUrl: '/verify',
       },
       created_by: 'usr-doc-admin-01',
       created_by_name: 'Rohan Deshmukh',

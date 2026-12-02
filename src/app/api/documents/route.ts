@@ -5,6 +5,7 @@ import { hasPermission } from '@/lib/rbac';
 import { logAuditEvent, logSecurityEvent } from '@/lib/audit';
 import { DocumentType } from '@/types/database';
 import { validateVerificationDomain } from '@/lib/utils';
+import { createSignedQrToken } from '@/lib/verification-token';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -38,7 +39,10 @@ export async function GET(req: NextRequest) {
     const list = await db.documents.list({ type, status, employeeId, search });
 
     // Non-payroll users must NOT receive SALARY_SLIP records at all
-    const filteredList = canViewSalary ? list : list.filter((d) => d.document_type !== 'SALARY_SLIP');
+    const filteredList = (canViewSalary ? list : list.filter((d) => d.document_type !== 'SALARY_SLIP')).map((doc) => ({
+      ...doc,
+      qr_token: createSignedQrToken(doc.verification_id),
+    }));
 
     return NextResponse.json(filteredList, {
       headers: {

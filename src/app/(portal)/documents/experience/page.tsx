@@ -441,7 +441,7 @@ export default function GenerateExperienceLetterPage() {
                 data={formValues}
                 documentNumber="VAR-EXP-PREVIEW"
                 verificationId="VVR-EXP-PREVIEW"
-                verificationUrl={`${verificationBase}/verify/VVR-EXP-PREVIEW`}
+                verificationUrl={`${verificationBase.replace(/\/+$/, '')}/verify`}
               />
             </div>
           </div>

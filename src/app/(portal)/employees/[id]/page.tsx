@@ -5,6 +5,7 @@ import { db } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
 import { canAccessSalary, hasPermission } from '@/lib/rbac';
 import { formatDate, formatCurrency, maskPanNumber, maskBankNumber } from '@/lib/utils';
+import { createSignedQrToken } from '@/lib/verification-token';
 import {
   User,
   Mail,
@@ -536,7 +537,7 @@ export default async function EmployeeDetailPage({ params }: Props) {
                           Inspect
                         </Link>
                         <Link
-                          href={`/verify/${doc.verification_id}`}
+                          href={`/api/verify/scan?t=${encodeURIComponent(createSignedQrToken(doc.verification_id))}`}
                           target="_blank"
                           className="p-1 text-blue-600 hover:text-blue-800"
                           title="Public verification"

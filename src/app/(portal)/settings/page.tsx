@@ -642,7 +642,7 @@ export default function SettingsPage() {
             </div>
 
             <p>
-              Generated document QR codes encode: <code>{process.env.NEXT_PUBLIC_PUBLIC_VERIFICATION_BASE_URL || (typeof window !== 'undefined' ? window.location.origin : 'https://varsaka.com')}/verify/[verificationId]</code>. When deployed across alternate enterprise domains, this adapts dynamically from <code>NEXT_PUBLIC_PUBLIC_VERIFICATION_BASE_URL</code> without hardcoded host dependencies.
+              Generated document QR codes encode a cryptographically signed verification link at <code>{process.env.NEXT_PUBLIC_PUBLIC_VERIFICATION_BASE_URL || (typeof window !== 'undefined' ? window.location.origin : 'https://varsaka.com')}/api/verify/scan</code> that resolves directly to <code>/verify</code> without exposing document tokens in the URL. When deployed across alternate enterprise domains, this adapts dynamically from <code>NEXT_PUBLIC_PUBLIC_VERIFICATION_BASE_URL</code> without hardcoded host dependencies.
             </p>
 
             <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-blue-950 flex items-center gap-2">

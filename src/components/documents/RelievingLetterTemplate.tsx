@@ -1,6 +1,6 @@
 import React from 'react';
 import { RelievingLetterData } from '@/types/document';
-import { formatDate, calculateTenure } from '@/lib/utils';
+import { formatDate, calculateTenure, getDisplayVerificationUrl } from '@/lib/utils';
 import { QRCodeSVG } from 'qrcode.react';
 import { AuthorizedSignatoryBlock } from './AuthorizedSignatoryBlock';
 
@@ -15,7 +15,7 @@ export const RelievingLetterTemplate: React.FC<Props> = ({
   data,
   documentNumber = 'VAR-REL-DRAFT',
   verificationId = 'VVR-REL-PREVIEW',
-  verificationUrl = '',
+  verificationUrl = '/verify',
 }) => {
   const signatureUrl = data.signatory?.signature_url !== undefined 
     ? data.signatory.signature_url 
@@ -135,7 +135,7 @@ export const RelievingLetterTemplate: React.FC<Props> = ({
       <div className="pt-2 border-t border-slate-300 text-[8pt] text-slate-500 text-center">
         <div>Varsaka Labs • APHB Colony, JV Colony, Indira Nagar, Gachibowli, Hyderabad, Telangana 500032.</div>
         <div className="text-[7.5pt] text-slate-400 mt-0.5">
-          Email: info@varsaka.com • Web: https://varsaka.com/ • Verification: {verificationUrl}
+          Email: info@varsaka.com • Web: https://varsaka.com/ • Verification: {getDisplayVerificationUrl(verificationUrl)}
         </div>
       </div>
 

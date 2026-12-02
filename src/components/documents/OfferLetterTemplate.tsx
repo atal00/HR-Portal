@@ -15,7 +15,7 @@ export const OfferLetterTemplate: React.FC<Props> = ({
   data,
   documentNumber = 'VAR-OFF-2026-000001',
   verificationId = 'VVR-OFF-PREVIEW',
-  verificationUrl = 'http://localhost:3000/verify/VVR-OFF-PREVIEW',
+  verificationUrl = '/verify',
 }) => {
   const firstName = data.candidateName.split(' ')[0] || data.candidateName;
   const signatureUrl = data.signatory?.signature_url !== undefined 

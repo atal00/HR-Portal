@@ -4,6 +4,7 @@ import { requireAuthUser } from '@/lib/auth';
 import { hasPermission } from '@/lib/rbac';
 import { logAuditEvent, logSecurityEvent } from '@/lib/audit';
 import { formatSafeApiError } from '@/lib/errors';
+import { createSignedQrToken } from '@/lib/verification-token';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -81,7 +82,10 @@ export async function GET(
       resourceId: doc.document_number,
     });
 
-    return NextResponse.json(doc);
+    return NextResponse.json({
+      ...doc,
+      qr_token: createSignedQrToken(doc.verification_id),
+    });
   } catch (error: any) {
     const { error: safeError, status } = formatSafeApiError(error);
     return NextResponse.json({ error: safeError }, { status });

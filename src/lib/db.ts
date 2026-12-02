@@ -3752,7 +3752,6 @@ export const db = {
             document_title: doc.title,
             candidate_name: employeeName,
             employee_id: employeeCode,
-            issue_date: doc.issue_date,
             revoked_at: doc.revoked_at,
             revocation_reason: doc.revocation_reason,
             verified_at: new Date().toISOString(),
@@ -3769,7 +3768,6 @@ export const db = {
             document_title: doc.title,
             candidate_name: employeeName,
             employee_id: employeeCode,
-            issue_date: doc.issue_date,
             rejection_reason: doc.data_snapshot?.rejection_reason || 'Document was rejected during approval review.',
             verified_at: new Date().toISOString(),
           };
@@ -3785,7 +3783,6 @@ export const db = {
             document_title: doc.title,
             candidate_name: employeeName,
             employee_id: employeeCode,
-            issue_date: doc.issue_date,
             verified_at: new Date().toISOString(),
           };
         }
@@ -3799,7 +3796,6 @@ export const db = {
           document_title: doc.title,
           candidate_name: employeeName,
           employee_id: employeeCode,
-          issue_date: doc.issue_date,
           authorized_signatory: 'Authorized Signatory, Varsaka Labs',
           verified_at: new Date().toISOString(),
         };
@@ -3855,7 +3851,6 @@ export const db = {
           document_title: doc.title,
           candidate_name: doc.employee_name,
           employee_id: doc.employee_code,
-          issue_date: doc.issue_date,
           revoked_at: doc.revoked_at,
           revocation_reason: doc.revocation_reason,
           verified_at: new Date().toISOString(),
@@ -3872,7 +3867,6 @@ export const db = {
           document_title: doc.title,
           candidate_name: doc.employee_name,
           employee_id: doc.employee_code,
-          issue_date: doc.issue_date,
           rejection_reason: doc.data_snapshot?.rejection_reason || 'Document was rejected during approval review.',
           verified_at: new Date().toISOString(),
         };
@@ -3888,7 +3882,6 @@ export const db = {
           document_title: doc.title,
           candidate_name: doc.employee_name,
           employee_id: doc.employee_code,
-          issue_date: doc.issue_date,
           verified_at: new Date().toISOString(),
         };
       }
@@ -3902,7 +3895,6 @@ export const db = {
         document_title: doc.title,
         candidate_name: doc.employee_name,
         employee_id: doc.employee_code,
-        issue_date: doc.issue_date,
         authorized_signatory: 'Authorized Signatory, Varsaka Labs',
         verified_at: new Date().toISOString(),
       };
